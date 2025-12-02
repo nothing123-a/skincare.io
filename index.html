@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Cancer Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>SkinAI</h3>
+            <button class="close-btn" onclick="toggleSidebar()">×</button>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home" onclick="toggleSidebar()">🏠 Home</a></li>
+            <li><a href="#upload" onclick="toggleSidebar()">📸 Analyze</a></li>
+            <li><a href="#diseases" onclick="toggleSidebar()">🔬 Diseases</a></li>
+            <li><a href="#features" onclick="toggleSidebar()">⚡ Features</a></li>
+            <li><a href="recommendations.html" onclick="toggleSidebar()">💊 Recommendations</a></li>
+            <li><a href="products.html" onclick="toggleSidebar()">🛍️ Shop</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="logo">SkinAI</div>
+        <div class="header-actions">
+            <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </div>
+    </header>
+
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="hero-title">
+                <span class="glow-text">AI Powered</span>
+                <br>Skin Cancer Detection
+            </h1>
+            <p class="hero-subtitle">Advanced machine learning technology for early detection and prevention</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">99.2%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Images Analyzed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30s</div>
+                    <div class="stat-label">Analysis Time</div>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <button class="cta-btn" onclick="scrollToUpload()">Start Free Analysis</button>
+                <button class="cta-btn-secondary" onclick="scrollToSection('diseases')">Learn More</button>
+            </div>
+            <div class="hero-notice">
+                <p>⚠️ This tool is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="glass-card upload-card">
+                <h2 class="section-title">Upload Your Image</h2>
+                <div class="upload-tips">
+                    <h3>For Best Results:</h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <span class="tip-icon">📷</span>
+                            <span>Good lighting</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">🔍</span>
+                            <span>Clear focus</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">📏</span>
+                            <span>Close-up view</span>
+                        </div>
+                        <div class="tip-item">
+                            <span class="tip-icon">🎨</span>
+                            <span>No filters</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <p>Drag & drop your image here or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <button class="remove-btn" onclick="removeImage()">×</button>
+                    </div>
+                </div>
+                <button class="analyze-btn" id="analyzeBtn" disabled>
+                    <span class="btn-text">Analyze Image</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <div class="upload-info">
+                    <div class="supported-formats">
+                        <p><strong>Supported formats:</strong> JPG, PNG, WEBP (Max 10MB)</p>
+                    </div>
+                    <div class="privacy-notice">
+                        <p>🔒 Your images are processed locally and never stored on our servers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="container">
+            <div class="glass-card results-card">
+                <h2 class="section-title">Analysis Results</h2>
+                <div class="result-content">
+                    <div class="result-status">
+                        <div class="status-icon" id="statusIcon">✓</div>
+                        <h3 id="resultTitle">Analysis Complete</h3>
+                    </div>
+                    <div class="probability-bar">
+                        <label>Risk Level</label>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        <p id="resultDescription">Based on our AI analysis, your skin lesion shows minimal risk indicators.</p>
+                    </div>
+                    <div class="analysis-breakdown">
+                        <h4>Analysis Breakdown:</h4>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Asymmetry:</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" data-value="15"></div>
+                                </div>
+                                <span class="breakdown-value">15%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Border:</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" data-value="20"></div>
+                                </div>
+                                <span class="breakdown-value">20%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Color:</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" data-value="10"></div>
+                                </div>
+                                <span class="breakdown-value">10%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Diameter:</span>
+                                <div class="breakdown-bar">
+                                    <div class="breakdown-fill" data-value="25"></div>
+                                </div>
+                                <span class="breakdown-value">25%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="next-steps">
+                        <h4>Recommended Actions:</h4>
+                        <ul id="recommendedActions">
+                            <li>✓ Continue regular self-examinations</li>
+                            <li>✓ Use sunscreen daily (SPF 30+)</li>
+                            <li>✓ Schedule annual dermatologist checkup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Advanced AI Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced machine learning algorithms trained on thousands of dermatological images</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Get comprehensive analysis results in under 30 seconds</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy Protected</h3>
+                    <p>Your images are processed securely and never stored on our servers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Reports</h3>
+                    <p>Comprehensive analysis with risk assessment and recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Multi-Language</h3>
+                    <p>Available in 15+ languages for global accessibility</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Optimized</h3>
+                    <p>Perfect experience on all devices and screen sizes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Regular Updates</h3>
+                    <p>AI model continuously improved with latest research</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Expert Support</h3>
+                    <p>24/7 customer support and dermatologist consultations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skin Diseases Information -->
+    <section class="diseases-section" id="diseases">
+        <div class="container">
+            <h2 class="section-title">Common Skin Conditions</h2>
+            <div class="disease-stats">
+                <div class="stat-card">
+                    <div class="stat-number">1 in 5</div>
+                    <div class="stat-text">Americans develop skin cancer</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-text">Survival rate with early detection</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5M+</div>
+                    <div class="stat-text">Cases treated annually in US</div>
+                </div>
+            </div>
+            <div class="diseases-grid">
+                <div class="disease-card">
+                    <div class="disease-image melanoma"></div>
+                    <div class="disease-content">
+                        <h3>Melanoma</h3>
+                        <div class="severity high">High Risk</div>
+                        <p>The most serious type of skin cancer. Early detection is crucial for successful treatment.</p>
+                        <div class="symptoms">
+                            <h4>Key Signs:</h4>
+                            <ul>
+                                <li>Asymmetrical moles</li>
+                                <li>Irregular borders</li>
+                                <li>Color variations</li>
+                                <li>Diameter > 6mm</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-image basal-cell"></div>
+                    <div class="disease-content">
+                        <h3>Basal Cell Carcinoma</h3>
+                        <div class="severity medium">Medium Risk</div>
+                        <p>Most common form of skin cancer. Rarely spreads but can cause local damage if untreated.</p>
+                        <div class="symptoms">
+                            <h4>Key Signs:</h4>
+                            <ul>
+                                <li>Pearly or waxy bumps</li>
+                                <li>Flat, flesh-colored lesions</li>
+                                <li>Bleeding or scabbing sores</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-image squamous-cell"></div>
+                    <div class="disease-content">
+                        <h3>Squamous Cell Carcinoma</h3>
+                        <div class="severity medium">Medium Risk</div>
+                        <p>Second most common skin cancer. Can spread if not treated early.</p>
+                        <div class="symptoms">
+                            <h4>Key Signs:</h4>
+                            <ul>
+                                <li>Red, scaly patches</li>
+                                <li>Open sores</li>
+                                <li>Raised growths with depression</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-image benign"></div>
+                    <div class="disease-content">
+                        <h3>Benign Lesions</h3>
+                        <div class="severity low">Low Risk</div>
+                        <p>Non-cancerous skin growths including moles, freckles, and age spots.</p>
+                        <div class="symptoms">
+                            <h4>Characteristics:</h4>
+                            <ul>
+                                <li>Symmetrical shape</li>
+                                <li>Uniform color</li>
+                                <li>Stable over time</li>
+                                <li>Regular borders</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="prevention-section">
+                <h3>Prevention Tips</h3>
+                <div class="prevention-grid">
+                    <div class="prevention-tip">
+                        <div class="tip-icon">☀️</div>
+                        <h4>Sun Protection</h4>
+                        <p>Use SPF 30+ sunscreen daily, even on cloudy days</p>
+                    </div>
+                    <div class="prevention-tip">
+                        <div class="tip-icon">👕</div>
+                        <h4>Protective Clothing</h4>
+                        <p>Wear long sleeves, hats, and UV-blocking sunglasses</p>
+                    </div>
+                    <div class="prevention-tip">
+                        <div class="tip-icon">🕰️</div>
+                        <h4>Avoid Peak Hours</h4>
+                        <p>Stay indoors between 10 AM - 4 PM when UV is strongest</p>
+                    </div>
+                    <div class="prevention-tip">
+                        <div class="tip-icon">🔍</div>
+                        <h4>Regular Checks</h4>
+                        <p>Examine your skin monthly and see a dermatologist annually</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section class="recommendations-section" id="recommendations">
+        <div class="container">
+            <h2 class="section-title">Skincare Recommendations</h2>
+            <div class="recommendation-intro">
+                <p>Protect and nourish your skin with dermatologist-recommended products</p>
+            </div>
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧴</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sunscreen SPF 50+</h3>
+                        <p>Daily protection against harmful UV rays</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.9/5 (3.5k reviews)</span>
+                        </div>
+                        <div class="card-price">$24.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧴</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Moisturizing Cream</h3>
+                        <p>Hydrating formula for healthy skin</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-text">4.6/5 (2.8k reviews)</span>
+                        </div>
+                        <div class="card-price">$18.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧴</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Vitamin C Serum</h3>
+                        <p>Antioxidant protection and repair</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.8/5 (2.1k reviews)</span>
+                        </div>
+                        <div class="card-price">$32.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧴</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Gentle Cleanser</h3>
+                        <p>pH-balanced formula for sensitive skin</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-text">4.6/5 (1.8k reviews)</span>
+                        </div>
+                        <div class="card-price">$15.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🌿</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Aloe Vera Gel</h3>
+                        <p>Soothing relief for irritated skin</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.9/5 (3.2k reviews)</span>
+                        </div>
+                        <div class="card-price">$12.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🔆</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>LED Light Therapy</h3>
+                        <p>Professional-grade skin treatment device</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-text">4.7/5 (892 reviews)</span>
+                        </div>
+                        <div class="card-price">$149.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧿</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Niacinamide Serum</h3>
+                        <p>Minimizes pores and controls oil production</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.8/5 (1.6k reviews)</span>
+                        </div>
+                        <div class="card-price">$22.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🧤</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Exfoliating Toner</h3>
+                        <p>BHA formula for smooth, clear skin</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-text">4.5/5 (2.3k reviews)</span>
+                        </div>
+                        <div class="card-price">$28.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🌱</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Peptide Eye Cream</h3>
+                        <p>Reduces dark circles and fine lines</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.9/5 (987 reviews)</span>
+                        </div>
+                        <div class="card-price">$45.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+                <div class="recommendation-card">
+                    <div class="card-image">
+                        <div class="product-placeholder">🌺</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Hydrating Face Mask</h3>
+                        <p>Weekly treatment for deep hydration</p>
+                        <div class="card-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">4.7/5 (1.4k reviews)</span>
+                        </div>
+                        <div class="card-price">$19.99</div>
+                        <button class="buy-now-btn" onclick="window.location.href='products.html'">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="recommendation-cta">
+                <p>All products are dermatologist-tested and clinically proven</p>
+                <button class="shop-btn" onclick="window.location.href='products.html'">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI Skin Detection. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

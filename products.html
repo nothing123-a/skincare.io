@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - SkinAI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="products.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="window.location.href='index.html'">←</button>
+        <div class="logo">SkinAI Products</div>
+        <div class="header-actions">
+            <button class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h1 class="page-title">Skincare Products</h1>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="filter-btn" onclick="filterProducts('sunscreen')">Sunscreen</button>
+                <button class="filter-btn" onclick="filterProducts('moisturizer')">Moisturizers</button>
+                <button class="filter-btn" onclick="filterProducts('serum')">Serums</button>
+                <button class="filter-btn" onclick="filterProducts('cleanser')">Cleansers</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Sunscreen Products -->
+                <div class="product-card" data-category="sunscreen">
+                    <div class="product-image">
+                        <div class="product-placeholder">☀️</div>
+                        <div class="product-badge">SPF 50+</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ultra Defense Sunscreen</h3>
+                        <p>Broad spectrum protection with zinc oxide</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.9/5 (2.1k)</span>
+                        </div>
+                        <div class="product-price">$29.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Ultra Defense Sunscreen', 29.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="sunscreen">
+                    <div class="product-image">
+                        <div class="product-placeholder">🧴</div>
+                        <div class="product-badge">Water Resistant</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Sport Sunscreen SPF 30</h3>
+                        <p>Perfect for outdoor activities and sports</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.7/5 (1.8k)</span>
+                        </div>
+                        <div class="product-price">$19.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Sport Sunscreen SPF 30', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Moisturizer Products -->
+                <div class="product-card" data-category="moisturizer">
+                    <div class="product-image">
+                        <div class="product-placeholder">🧴</div>
+                        <div class="product-badge">Hyaluronic Acid</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hydrating Face Moisturizer</h3>
+                        <p>24-hour hydration with hyaluronic acid</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.8/5 (3.2k)</span>
+                        </div>
+                        <div class="product-price">$24.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Hydrating Face Moisturizer', 24.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="moisturizer">
+                    <div class="product-image">
+                        <div class="product-placeholder">🌙</div>
+                        <div class="product-badge">Night Formula</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Overnight Repair Cream</h3>
+                        <p>Intensive overnight skin repair and renewal</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.6/5 (1.5k)</span>
+                        </div>
+                        <div class="product-price">$34.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Overnight Repair Cream', 34.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Serum Products -->
+                <div class="product-card" data-category="serum">
+                    <div class="product-image">
+                        <div class="product-placeholder">💧</div>
+                        <div class="product-badge">Vitamin C</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Vitamin C Brightening Serum</h3>
+                        <p>20% Vitamin C for radiant, even skin tone</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.9/5 (2.8k)</span>
+                        </div>
+                        <div class="product-price">$39.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Vitamin C Brightening Serum', 39.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="serum">
+                    <div class="product-image">
+                        <div class="product-placeholder">🧪</div>
+                        <div class="product-badge">Retinol</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Anti-Aging Retinol Serum</h3>
+                        <p>Reduces fine lines and improves texture</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.7/5 (2.1k)</span>
+                        </div>
+                        <div class="product-price">$44.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Anti-Aging Retinol Serum', 44.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Cleanser Products -->
+                <div class="product-card" data-category="cleanser">
+                    <div class="product-image">
+                        <div class="product-placeholder">🧽</div>
+                        <div class="product-badge">Gentle Formula</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gentle Foaming Cleanser</h3>
+                        <p>pH-balanced cleanser for sensitive skin</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.8/5 (1.9k)</span>
+                        </div>
+                        <div class="product-price">$16.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Gentle Foaming Cleanser', 16.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="cleanser">
+                    <div class="product-image">
+                        <div class="product-placeholder">🌿</div>
+                        <div class="product-badge">Natural</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Aloe Vera Cleansing Gel</h3>
+                        <p>Soothing natural cleanser with aloe extract</p>
+                        <div class="product-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-text">4.6/5 (1.3k)</span>
+                        </div>
+                        <div class="product-price">$18.99</div>
+                        <button class="add-to-cart" onclick="addToCart('Aloe Vera Cleansing Gel', 18.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="products.js"></script>
+</body>
+</html>
